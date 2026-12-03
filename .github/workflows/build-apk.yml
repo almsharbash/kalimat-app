@@ -34,7 +34,7 @@ jobs:
         working-directory: app
         run: |
           npm init -y
-          npm i @capacitor/core @capacitor/cli @capacitor/android
+          npm i @capacitor/core @capacitor/cli @capacitor/android @capacitor/share
           cat > capacitor.config.json <<'EOF'
           {
             "appId": "com.kalimat.app",
