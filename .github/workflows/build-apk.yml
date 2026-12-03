@@ -62,7 +62,15 @@ jobs:
           sed -i "s/versionCode 1/versionCode ${{ github.run_number }}/; s/versionName \"1.0\"/versionName \"1.${{ github.run_number }}\"/" ../../build.gradle
       - name: Build APK
         working-directory: app/android
-        run: ./gradlew assembleDebug --no-daemon
+        run: |
+          ./gradlew assembleDebug --no-daemon --console=plain > build.log 2>&1 || {
+            echo '### Build error (last lines)' >> $GITHUB_STEP_SUMMARY
+            echo '```' >> $GITHUB_STEP_SUMMARY
+            (grep -n -A14 'What went wrong' build.log | head -40; echo ----; tail -25 build.log) >> $GITHUB_STEP_SUMMARY
+            echo '```' >> $GITHUB_STEP_SUMMARY
+            tail -40 build.log
+            exit 1
+          }
       - name: Publish to Releases
         env:
           GH_TOKEN: ${{ github.token }}
