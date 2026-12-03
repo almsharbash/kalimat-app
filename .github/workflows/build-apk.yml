@@ -25,7 +25,7 @@ jobs:
           mkdir -p app/www && cd app/www
           B=https://almsharbash.github.io/gogo1982
           for f in index.html kalimat-sw.js kalimat.webmanifest kalimat-icon-180.png kalimat-icon-192.png kalimat-icon-512.png kalimat-icon-maskable-512.png kalimat-logo.svg kalimat-lockup.png kalimat-lockup.svg kalimat-wordmark.png kalimat-wordmark.svg kalimat-wordmark-white.svg; do
-            curl -fsSL "$B/$f?v=${{ github.run_id }}" -o "$f"
+            curl -fsSL "$B/$f?v=${{ github.run_id }}" -o "$f" || echo "missing $f"
           done
           ls -la
       - name: Create Capacitor project
