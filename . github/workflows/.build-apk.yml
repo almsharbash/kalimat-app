@@ -1,0 +1,72 @@
+name: Build Kalimat APK
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+permissions:
+  contents: write
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+      - name: Fixed signing key (so updates install over old versions)
+        run: |
+          mkdir -p ~/.android
+          echo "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" | base64 -d > ~/.android/debug.keystore
+      - name: Fetch the web app
+        run: |
+          mkdir -p app/www && cd app/www
+          B=https://almsharbash.github.io/gogo1982
+          for f in index.html kalimat-sw.js kalimat.webmanifest kalimat-icon-180.png kalimat-icon-192.png kalimat-icon-512.png kalimat-icon-maskable-512.png kalimat-logo.svg kalimat-lockup.png kalimat-lockup.svg kalimat-wordmark.png kalimat-wordmark.svg kalimat-wordmark-white.svg; do
+            curl -fsSL "$B/$f?v=${{ github.run_id }}" -o "$f"
+          done
+          ls -la
+      - name: Create Capacitor project
+        working-directory: app
+        run: |
+          npm init -y
+          npm i @capacitor/core @capacitor/cli @capacitor/android
+          cat > capacitor.config.json <<'EOF'
+          {
+            "appId": "com.kalimat.app",
+            "appName": "كلمات",
+            "webDir": "www",
+            "server": { "androidScheme": "https" },
+            "android": { "allowMixedContent": false }
+          }
+          EOF
+          npx cap add android
+          npx cap sync android
+      - name: Icons, permissions, version
+        working-directory: app/android/app/src/main
+        run: |
+          rm -rf res/mipmap-anydpi-v26
+          for s in mdpi:48 hdpi:72 xhdpi:96 xxhdpi:144 xxxhdpi:192; do
+            d=${s%%:*}; px=${s##*:}
+            for n in ic_launcher ic_launcher_round ic_launcher_foreground; do
+              convert ../../../../www/kalimat-icon-512.png -resize ${px}x${px} res/mipmap-$d/$n.png
+            done
+          done
+          sed -i 's|<application|<uses-permission android:name="android.permission.RECORD_AUDIO" /><uses-permission android:name="android.permission.MODIFY_AUDIO_SETTINGS" /><application|' AndroidManifest.xml
+          sed -i "s/versionCode 1/versionCode ${{ github.run_number }}/; s/versionName \"1.0\"/versionName \"1.${{ github.run_number }}\"/" ../../build.gradle
+      - name: Build APK
+        working-directory: app/android
+        run: ./gradlew assembleDebug --no-daemon
+      - name: Publish to Releases
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cp app/android/app/build/outputs/apk/debug/app-debug.apk Kalimat.apk
+          gh release delete latest --yes --cleanup-tag -R "$GITHUB_REPOSITORY" || true
+          gh release create latest Kalimat.apk -R "$GITHUB_REPOSITORY" --title "Kalimat APK" --notes "Build ${{ github.run_number }}"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Kalimat-apk
+          path: Kalimat.apk
